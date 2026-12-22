@@ -1,5 +1,5 @@
-// 硬度日報 オフライン用キャッシュ
-const VERSION = "hardness-nippo-v3";
+// 硬度日報 オフライン用キャッシュ（v4：造型日報の品番を鋳造品質DBから自動取得）
+const VERSION = "hardness-nippo-v5-fixed";
 const FILES = ["./", "index.html", "config.js", "master.js", "plan.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
